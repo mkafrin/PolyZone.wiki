@@ -11,9 +11,9 @@ local entityZone = EntityZone:Create(vehicle, {
 
 Reminder: `@PolyZone/BoxZone.lua` and `@PolyZone/EntityZone.lua` must be included in your __resource.lua or fxmanifest.lua, in that order
 
-Note: EntityZones follow the position and rotation of the entity. EntityZones don't use the grid optimization, since all EntityZones are simple bounding boxes. Because of this, use the `debugPoly` option to enable debug drawing, instead of `debugGrid`. Any option that can be passed into BoxZones can be passed into EntityZones, though any grid related options and minZ/maxZ are ignored. There's one additional option for EntityZones, seen in the table below.
+Note: EntityZones follow the position and rotation of the entity. EntityZones take all the same options as BoxZones, except `minZ` and `maxZ`, which are ignored in favor of `useZ`, which you can read more about below.
 
-### Options for a PolyZone Instance Around an Entity
+### Options for an EntityZone
 
 | Property | Type    | &nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;&nbsp;&nbsp;&nbsp; | Required | Description                                                                                                                                                                                                                                                                        |
 |----------|---------|---------------------------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
