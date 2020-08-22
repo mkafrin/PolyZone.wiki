@@ -7,6 +7,4 @@ There are a few additional helper functions that expose some internal variables,
 `getBoundingBoxCenter()` - Center of the bounding box **(works on PolyZone, BoxZone, and EntityZone)** \
 `getHeading()` - Heading of zone **(works on BoxZone and EntityZone)** \
 `getLength()` - Length of zone **(works on BoxZone and EntityZone)** \
-`getWidth()` - Width of zone **(works on BoxZone and EntityZone)** \
-`getCenter()` - Center of a CircleZone **(works on CircleZone)** \
-`getRadius()` - Radius of a CircleZone **(works on CircleZone)**
+`getWidth()` - Width of zone **(works on BoxZone and EntityZone)**
