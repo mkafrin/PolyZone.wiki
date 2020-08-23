@@ -1,4 +1,4 @@
-### Creating a ComboZone
+## Creating a ComboZone
 An ComboZone is a collection of other zones, which allows you to take actions on all the zones at once. It is created by invoking the `ComboZone:Create()` method, and passing in a table of zones, and a table of options:
 
 ```lua
