@@ -35,6 +35,10 @@ There are several ways to tweak the zone you are trying to create, depending on 
 
 Once you are done tweaking the zone, you can finalize the creation by using the `/pzfinish` command. This will send the finalized zone to the server where it will be serialized into code and put in the `polyzone_created_zones.txt` file, in the root of your server directory. Open the file up and at the bottom will be the code for your zone!
 
+### Cancel creating a zone
+
+If you want to stop creation of the zone, just use the `/pzcancel` command.
+
 ### Reusing the last created zone
 
 If you want to create many similar zones in a row, just with different positions, there is a command for you! `/pzlast` will start creation of a zone using a copy of the last zone that `/pzfinish` was called on. The only difference is this zone will start at your current position. **This only works on BoxZone and CircleZone for now.**
