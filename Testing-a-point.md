@@ -1,4 +1,4 @@
-### Testing a Point with PolyZone
+## Testing a Point with PolyZone
 There is two ways to test whether a point is inside the zone. There is a more manual way, which includes directly using the isPointInside method on a particular zone, and then there is two helper functions which remove some of that boilerplate. These functions work on ALL zones (PolyZone, EntityZone, CircleZone, etc.).
 
 Assuming we are using the "pinkcage" zone from [here](https://github.com/mkafrin/PolyZone/wiki/PolyZone), the manual way to check if a point is inside the zone is as follows:
