@@ -1,4 +1,4 @@
-### Creating a CircleZone
+## Creating a CircleZone
 An CircleZone is created by invoking the `CircleZone:Create()` method, and passing in a center, radius, and a table of options:
 
 ```lua
