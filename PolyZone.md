@@ -1,4 +1,4 @@
-## Creating a PolyZone Instance
+## Creating a PolyZone
 A PolyZone is created by invoking the Create method, and passing in a table of vector2s and a table of options:
 
 ```lua
