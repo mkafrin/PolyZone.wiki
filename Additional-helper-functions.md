@@ -1,4 +1,4 @@
-### Additional Helper Functions
+## Additional Helper Functions
 There are a few additional helper functions that expose some internal variables, in case you might have a use for them. These functions are all based on the bounding box that surrounds the zone and are:
 
 `getBoundingBoxMin()` - Minimum x and y of the bounding box **(works on PolyZone)** \
