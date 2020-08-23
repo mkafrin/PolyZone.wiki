@@ -1,4 +1,4 @@
-### Creating a BoxZone
+## Creating a BoxZone
 An BoxZone is created by invoking the `BoxZone:Create()` method, and passing in a center, length, width and a table of options:
 
 ```lua
