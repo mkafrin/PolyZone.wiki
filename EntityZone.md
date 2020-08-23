@@ -1,4 +1,4 @@
-## Creating an EntityZone Instance
+## Creating an EntityZone
 An EntityZone is created by invoking the EntityZone:Create() method, and passing in an entity (Ped, Vehicle, etc) and a table of options:
 
 ```lua
