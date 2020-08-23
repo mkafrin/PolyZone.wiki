@@ -7,5 +7,5 @@
   * [ComboZone](https://github.com/mkafrin/PolyZone/wiki/ComboZone)
 * [Testing a point](https://github.com/mkafrin/PolyZone/wiki/Testing-a-point)
 * [Destroying a zone](https://github.com/mkafrin/PolyZone/wiki/Destroying-a-zone)
-* [Additional helpers](https://github.com/mkafrin/PolyZone/wiki/Additional-helper-functions)
+* [Additional helper functions](https://github.com/mkafrin/PolyZone/wiki/Additional-helper-functions)
 * [Using the creation script](https://github.com/mkafrin/PolyZone/wiki/Using-the-creation-script)
