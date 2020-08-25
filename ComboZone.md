@@ -31,8 +31,7 @@ local isInside, insideZone = comboZone:isPointInside(GetEntityCoords(PlayerPedId
 
 -- For the onPointInOut and onPlayerInOut helpers this additional value is passed to the callback
 comboZone:onPlayerInOut(function(isPointInside, point, zone)
-  -- zone can be nil if the player/point starts OUTSIDE of the comboZone, because onPlayerInOut will trigger once with isPointInside=false
-  -- but there is no zone the player left, so zone is nil
+  -- zone can be nil if the player/point starts OUTSIDE of the comboZone
   if zone then
     if isPointInside then
       -- zone=zone player just entered
