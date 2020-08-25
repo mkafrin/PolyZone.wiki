@@ -23,18 +23,35 @@ Notes:
 * ComboZones are most useful when you have a large set of zones that all do the same thing. For example you want a circle zone around every atm in the city that when a player is inside, you can trigger some UI or allow the player to press a button to open their bank account.
 * The only option a ComboZone really respects, other than `name`, is `debugPoly`. If you set `debugPoly` to true, it will draw all of the zones in the ComboZone.
 
-### Exhaustive Parameter
-ComboZones have access to methods like isPointInside() and helpers like onPointInOut() and onPlayerInOut(), but there is one thing that is different about them for ComboZones: they have an additional parameter, called `exhaustive`. This parameter determines whether the ComboZone will stop checking after the first zone is found to contain the point, or if it will check all the zones. The reason why this choice is available is because isPointInside() on ComboZones doesn't just return whether the point is inside the zone, but also all the zones it is inside. This could be useful if some of the zones overlap.
+### Helpers
+ComboZones have access to methods like isPointInside() and helpers like onPointInOut() and onPlayerInOut(), but there is one thing that is different about them for ComboZones: they pass back the zone that was entered (and exited for onPointInOut and onPlayerInOut).
 ```lua
-local isInside, insideZones = comboZone:isPointInside(GetEntityCoords(PlayerPedId()), true)
+-- insideZone=the zone the point is in (or nil if isInside=false)
+local isInside, insideZone = comboZone:isPointInside(GetEntityCoords(PlayerPedId()))
+
+-- For the onPointInOut and onPlayerInOut helpers this additional value is passed to the callback
+comboZone:onPlayerInOut(function(isPointInside, point, zone)
+  -- zone can be nil if the player/point starts OUTSIDE of the comboZone, because onPlayerInOut will trigger once with isPointInside=false
+  -- but there is no zone the player left, so zone is nil
+  if zone then
+    if isPointInside then
+      -- zone=zone player just entered
+    else
+      -- zone=last zone player entered (aka zone player just left)
+    end
+  end
+end)
 ```
-Therefore, if `exhaustive` is false, which it is by default, there will only ever be one zone in `insideZones`, but the check is also more performant. So if `exhaustive` is false, you can just ignore insideZones all together:
+
+### Exhaustive Helpers
+Exhaustiveness determines whether the ComboZone will stop checking after the first zone is found to contain the point, or if it will check all the zones. This could be useful if some of the zones overlap, but is more expensive and uses more memory because it has to go through all the zones and allocate space to hold all the insideZones.
 ```lua
-local isInside = comboZone:isPointInside(GetEntityCoords(PlayerPedId()))
+-- insideZones is a table of ALL zones the point is inside
+local isInside, insideZones = comboZone:isPointInsideExhaustive(GetEntityCoords(PlayerPedId()))
 ```
 onPointInOut() and onPlayerInOut() have this same option, and `insideZones` is passed to the callback function
 ```lua
-comboZone:onPlayerInOut(function(isPointInside, point, insideZones)
+comboZone:onPlayerInOutExhaustive(function(isPointInside, point, insideZones)
     -- Can loop through all the zones the point is inside here
-end, 500, true)
+end)
 ```
