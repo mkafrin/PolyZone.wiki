@@ -21,7 +21,7 @@ local comboZone = ComboZone:Create(zones, {
 ```
 Notes:
 * ComboZones are most useful when you have a large set of zones that all do the same thing. For example you want a circle zone around every atm in the city that when a player is inside, you can trigger some UI or allow the player to press a button to open their bank account.
-* The only option a ComboZone really respects, other than `name`, is `debugPoly`. If you set `debugPoly` to true, it will draw all of the zones in the ComboZone.
+* The only option a ComboZone really respects, other than `name` and `data`, is `debugPoly`. If you set `debugPoly` to true, it will draw all of the zones in the ComboZone.
 
 ### Helpers
 ComboZones have access to methods like isPointInside() and helpers like onPointInOut() and onPlayerInOut(), but there is one thing that is different about them for ComboZones: they pass back the zone that was entered (and exited for onPointInOut and onPlayerInOut).
