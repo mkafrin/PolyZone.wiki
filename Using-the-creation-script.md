@@ -18,12 +18,20 @@ There are several ways to tweak the zone you are trying to create, depending on 
 `Ctrl + Arrow keys` - Same as above (slower)
 
 #### BoxZone
+`Arrow keys` - Same as CircleZone \
+`Ctrl + Arrow keys` - Same as CircleZone \
+`Z` - Changes between "Scale and rotation" and "Height" modes
+##### Scale and rotation mode
 `Scroll Wheel` - Changes heading/rotation \
-`Ctrl + Scroll Wheel` - Same as above (slower) \
 `Alt + Scroll Wheel` - Changes width \
 `Shift + Scroll Wheel` - Changes length \
-`Arrow keys` - Same as CircleZone \
-`Ctrl + Arrow keys` - Same as CircleZone
+`Ctrl` - Hold with any of the above to make them slower
+##### Height mode
+`Scroll Wheel` - Changes Z position of the center of the zone \
+`Alt + Scroll Wheel` - Changes minZ of the zone  \
+`Shift + Scroll Wheel` - Changes maxZ of the zone \
+`Ctrl` - Hold with any of the above to make them slower
+
 
 #### PolyZone
 `/pzadd` - Adds a point to the zone \
