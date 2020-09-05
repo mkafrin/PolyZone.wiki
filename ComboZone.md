@@ -2,26 +2,41 @@
 An ComboZone is a collection of other zones, which allows you to take actions on all the zones at once. It is created by invoking the `ComboZone:Create()` method, and passing in a table of zones, and a table of options:
 
 ```lua
-local points = {
-    vector3(0.0, 0.0, 0.0),
-    vector3(2.0, 1.0, 0.0),
-    vector3(0.0, 3.0, 0.0),
-}
-
-local zones = {}
-
-for i=1, #points do
-    name = "circle_" .. tostring(i)
-    zones[#zones + 1] = CircleZone:Create(points[i], 2.0, {name=name})
-end
-
-local comboZone = ComboZone:Create(zones, {
-    name="combo_zone"
+local circleA = CircleZone:Create(vector3(314.94, -239.82, 54.0), 1.5, {
+  name="a",
+  data={foo=1}
 })
+
+local circleB = CircleZone:Create(vector3(315.41, -238.25, 54.03), 1.5, {
+  name="b",
+  data={foo=2}
+})
+
+local circleC = CircleZone:Create(vector3(316.8, -239.51, 54.0), 1.5, {
+  name="c",
+  data={foo=3}
+})
+
+local combo = ComboZone:Create({circleA, circleB, circleC}, {name="combo", debugPoly=true})
+combo:onPlayerInOut(function(isPointInside, point, zone)
+  print("combo: isPointInside is", isPointInside, " for point", point)
+  if zone then
+    print(zone.data.foo)
+  end
+end)
 ```
 Notes:
 * ComboZones are most useful when you have a large set of zones that all do the same thing. For example you want a circle zone around every atm in the city that when a player is inside, you can trigger some UI or allow the player to press a button to open their bank account.
-* The only option a ComboZone really respects, other than `name` and `data`, is `debugPoly`. If you set `debugPoly` to true, it will draw all of the zones in the ComboZone.
+
+### Options for a CircleZone
+
+| Property  | Type    | &nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;&nbsp;&nbsp;&nbsp; | Required | Description                                                                                                                                                                                                  |
+|-----------|---------|---------------------------------------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name      | String  | nil                                                     | false    | Name of the zone                                                                                                                                                                                             |
+| useGrid   | Boolean | see desc.                                               | false    | If true, enables the optimization grid for the ComboZone, which can greatly increase the amount of zones it can handle. The default of this variable is true, if the # of zones is >= 25, and false if less. |
+| debugPoly | Boolean | false                                                   | false    | If true, draws all zones in the ComboZone                                                                                                                                                                    |
+| data      | table   | {}                                                      | false    | A table that can hold any arbitrary data on the zone                                                                                                                                                         |
+
 
 ### Helpers
 ComboZones have access to methods like isPointInside() and helpers like onPointInOut() and onPlayerInOut(), but there is one thing that is different about them for ComboZones: they pass back the zone that was entered (and exited for onPointInOut and onPlayerInOut).
@@ -43,14 +58,32 @@ end)
 ```
 
 ### Exhaustive Helpers
-Exhaustiveness determines whether the ComboZone will stop checking after the first zone is found to contain the point, or if it will check all the zones. This could be useful if some of the zones overlap, but is more expensive and uses more memory because it has to go through all the zones and allocate space to hold all the insideZones.
+Exhaustiveness determines whether the ComboZone will stop checking after the first zone is found to contain the point, or if it will check all the zones. This could be useful if some of the zones overlap, but is more expensive (when inside at least one zone) and has a small memory churn (when inside at least one zone) because it has to always go through all the zones and allocate space to hold all the inside zones.
 ```lua
 -- insideZones is a table of ALL zones the point is inside
 local isInside, insideZones = comboZone:isPointInsideExhaustive(GetEntityCoords(PlayerPedId()))
 ```
-onPointInOut() and onPlayerInOut() have this same option, and `insideZones` is passed to the callback function
+onPointInOut() and onPlayerInOut() have this same option, and `insideZones` is passed to the callback function, as well as `enteredZones` and `leftZones`. All three of these will be nil if there are zero zones that apply to them, so do a nil check if you are going to use them. `enteredZones` holds all zones the player/point *just* entered, and `leftZones` holds all zones the player/point *just* left.
 ```lua
-comboZone:onPlayerInOutExhaustive(function(isPointInside, point, insideZones)
-    -- Can loop through all the zones the point is inside here
+combo:onPlayerInOutExhaustive(function(isPointInside, point, insideZones, enteredZones, leftZones)
+  print("combo: isPointInside is", isPointInside, " for point", point)
+  if insideZones then
+    print("Inside Zones")
+    for i=1, #insideZones do
+      print("    data.foo=" .. tostring(insideZones[i].data.foo))
+    end
+  end
+  if enteredZones then
+    print("Entered Zones")
+    for i=1, #enteredZones do
+      print("    data.foo=" .. tostring(enteredZones[i].data.foo))
+    end
+  end
+  if leftZones then
+    print("Left Zones")
+    for i=1, #leftZones do
+      print("    data.foo=" .. tostring(leftZones[i].data.foo))
+    end
+  end
 end)
 ```
