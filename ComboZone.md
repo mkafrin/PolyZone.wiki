@@ -39,6 +39,10 @@ Notes:
 
 
 ### Helpers
+#### AddZone(zone)
+Allows you to add zones to the ComboZone after initial creation. You should generally try to avoid using this after resource load if possible, because this resets the grid optimization.
+
+#### isPointInside/onPointInOut/onPlayerInOut
 ComboZones have access to methods like isPointInside() and helpers like onPointInOut() and onPlayerInOut(), but there is one thing that is different about them for ComboZones: they pass back the zone that was entered (and exited for onPointInOut and onPlayerInOut).
 ```lua
 -- insideZone=the zone the point is in (or nil if isInside=false)
