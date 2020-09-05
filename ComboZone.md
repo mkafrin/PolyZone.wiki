@@ -27,6 +27,7 @@ end)
 ```
 Notes:
 * ComboZones are most useful when you have a large set of zones that all do the same thing. For example you want a circle zone around every atm in the city that when a player is inside, you can trigger some UI or allow the player to press a button to open their bank account.
+* ComboZones can handle tens of thousands of zones just fine with the grid optimization, as long as they are not all clustered together. The "soft" limit you'll hit first is FiveM's memory warning banner, at 50 MiBs. This happens at 20k BoxZones and 40k CircleZones respectively. But that can be avoided by spreading the zones out into multiple resources, if you really need to.
 
 ### Options for a CircleZone
 
