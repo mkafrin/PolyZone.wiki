@@ -7,4 +7,6 @@ There are a few additional helper functions that expose some internal variables,
 `getBoundingBoxCenter()` - Center of the bounding box **(works on PolyZone, BoxZone, and EntityZone)** \
 `getHeading()` - Heading of zone **(works on BoxZone and EntityZone)** \
 `getLength()` - Length of zone **(works on BoxZone and EntityZone)** \
-`getWidth()` - Width of zone **(works on BoxZone and EntityZone)**
+`getWidth()` - Width of zone **(works on BoxZone and EntityZone)** \
+`PolyZone.ensureMetatable(zone)` - Ensures the correct metatable is present on the passed-in zone **(works with any zone)** \
+Note: ensureMetatable will only work if you import the same files you would if you were creating the zone (i.e. if you are calling it on a BoxZone, then you must import client.lua and BoxZone.lua)
