@@ -13,25 +13,26 @@ There are several ways to tweak the zone you are trying to create, depending on 
 #### CircleZone
 `Z` - Changes `useZ` option to switch between circle and sphere modes \
 `Scroll Wheel` - Changes radius \
-`Ctrl + Scroll Wheel` - Same as above (slower) \
+`Alt + Scroll Wheel` - Changes height/Z (if in sphere mode)\
 `Arrow keys` - Moves center based on camera rotation (up is always forward from the camera, down is towards the camera, etc.) \
-`Ctrl + Arrow keys` - Same as above (slower)
+`Ctrl` - Hold with any of the above to make them slower
 
 #### BoxZone
 `Arrow keys` - Same as CircleZone \
 `Ctrl + Arrow keys` - Same as CircleZone \
 `Z` - Changes between "Scale and rotation" and "Height" modes
+
 ##### Scale and rotation mode
 `Scroll Wheel` - Changes heading/rotation \
 `Alt + Scroll Wheel` - Changes width \
 `Shift + Scroll Wheel` - Changes length \
 `Ctrl` - Hold with any of the above to make them slower
+
 ##### Height mode
 `Scroll Wheel` - Changes Z position of the center of the zone \
 `Alt + Scroll Wheel` - Changes minZ of the zone  \
 `Shift + Scroll Wheel` - Changes maxZ of the zone \
 `Ctrl` - Hold with any of the above to make them slower
-
 
 #### PolyZone
 `/pzadd` - Adds a point to the zone \
