@@ -4,7 +4,22 @@ The creation script allows you to easily generate the code for PolyZone, BoxZone
 
 ### Start creating a zone
 
-The `/pzcreate {poly,box,circle}` command starts the creation of a PolyZone, BoxZone, or CircleZone. Depending on which of these you choose, the script will ask you to fill out some information. Each will ask you for the name of the zone, while BoxZone will ask you for length and width as well, and CircleZone will ask for a radius. This command will also turn on the drawing of the zone you are creating, and enable the interactivity controls.
+The `/pzcreate {poly,box,circle} [options]` command starts the creation of a PolyZone, BoxZone, or CircleZone. Depending on which of these you choose, the script will ask you to fill out some information if you don't include the options in the command. Each will ask you for the name of the zone, while BoxZone will ask you for length and width as well, and CircleZone will ask for a radius. This command will also turn on the drawing of the zone you are creating, and enable the interactivity controls.
+
+#### Options for creation (in order)
+- CircleZone
+  - name
+  - radius
+- BoxZone
+  - name
+  - length
+  - width
+- PolyZone
+  - name
+
+#### Examples
+`/pzcreate circle` - Because this doesn't include any options, the resource will prompt you for some information \
+`/pzcreate circle name_of_circle 2.0` - This will start creating a CircleZone with the name 'name_of_circle' and a radius of 2.0
 
 ### Editing a zone during creation
 
