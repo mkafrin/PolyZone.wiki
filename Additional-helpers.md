@@ -13,7 +13,7 @@ Note: ensureMetatable will only work if you import the same files you would if y
 `printInfo()` - Prints some helpful info about a ComboZone **(works on ComboZone)**
 
 ## Zone Events
-Zone Events are events you can add to any zone, and then trigger for all clients on the server that are inside of that zone. This can be useful if you have things are are triggered by one player, but should take some action for all players in the zone.
+Zone Events are events you can add to any zone, and then trigger for all clients on the server that are inside of that zone. This can be useful if you have things that are triggered by one player, but should take some action for all players in the zone.
 
 ### Adding and Removing Zone Events
 ```lua
