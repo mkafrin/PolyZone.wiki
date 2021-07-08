@@ -43,6 +43,20 @@ Notes:
 #### AddZone(zone)
 Allows you to add zones to the ComboZone after initial creation. You should generally try to avoid using this after resource load if possible, because it has a non-zero cost.
 
+#### RemoveZone(nameOrFunction)
+Allows you to remove zones from the ComboZone after initial creation. This takes in a name (string) or function and returns the removed zone if found. \
+If you pass a name, it will remove the first zone with that name.
+```lua
+local removedZone = comboZone:RemoveZone("zoneName")
+removedZone:destroy() -- destroy removed zone if you want
+```
+If you pass a function, it will remove the first zone where the given function returns true. The function should take in the zone as an argument and return a boolean.
+```lua
+local removedZone = comboZone:RemoveZone(function (zone) return zone.data.foo == "bar" end)
+removedZone:destroy() -- destroy removed zone if you want
+```
+You should generally try to avoid using this after resource load if possible, because it has a non-zero cost.
+
 #### isPointInside/onPointInOut/onPlayerInOut
 ComboZones have access to methods like isPointInside() and helpers like onPointInOut() and onPlayerInOut(), but there is one thing that is different about them for ComboZones: they pass back the zone that was entered (and exited for onPointInOut and onPlayerInOut).
 ```lua
