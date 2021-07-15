@@ -75,8 +75,8 @@ comboZone:onPlayerInOut(function(isPointInside, point, zone)
   end
 end)
 
--- onPointInOut allows you to pass an arbitrary point getter function instead of using the player's position.
--- In fact, onPlayerInOut is just an alias for onPointInOut that uses PolyZone.getPlayerPosition() as the point getter function.
+-- onPointInOut allows you to pass an arbitrary point getter function instead of using the player position.
+-- In fact, onPlayerInOut is just an alias for onPointInOut that uses PolyZone.getPlayerPosition().
 comboZone:onPointInOut(function() return GetPointCoords() end, function(isPointInside, point, zone)
   -- Same callback as onPlayerInOut
 end)
