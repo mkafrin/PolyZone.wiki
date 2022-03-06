@@ -30,6 +30,6 @@ If you're using PolyZones, they are truly faster than just the naive implementat
 
 A lot of the value in PolyZone is in its convivence, helper functions (like onPlayerInOut), debugging drawing, and more. _Performance is simply not the only concern._
 
-So is PolyZone definitely, 100%, in all cases, faster than a distance check? No, there's rarely any absolutes in life. Can it be faster in particular use cases? 100%. Is it faster generally speaking for most people, simply because it by default takes practical and simple optimization steps that most people won't do? Yes.
+So is PolyZone definitely, 100%, in all cases, faster than a distance check? No, there's rarely any absolutes in life. Can it be faster in particular use cases? 100%. Is it faster generally speaking for most people, simply because it takes practical and simple optimization steps by default that most people won't do? Yes.
 
 Hopefully this page will help avoid the misconceptions and lead to better knowledge of what PolyZone is doing and where it might be helpful. 
