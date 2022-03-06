@@ -16,7 +16,7 @@ Mostly the same compared to a typical AABB check, with the same practical optimi
 
 Here's where some real stuff is happening. The basics of PolyZones just uses well-established algorithms that have been around for decades or more (winding number, shoelace formula, etc.), but it also employs a spatial partitioning data structure (grid) that is efficiently and lazily built to cover only the zone and can be used to skip the algorithms and get an answer to isPointInside in one step rather than lots (most of the time).
 
-It's important to note that while this partitioning optimization is real and useful, it is not unique or new. It existed before this ever did, and the only part I'll claim as "mine" (as-in done without reference to existing work, because I'm sure it's been done before) is the lazy construction of the grid, which immensely improved memory usage and startup times when many PolyZones were created.
+It's important to note that while this partitioning optimization is real and useful, it is not unique or new. It existed before this ever did, and the only part that was done without reference to existing work is the lazy construction of the grid, which immensely improved memory usage and startup times when many PolyZones were created.
 
 #### _What about ComboZones?_
 
