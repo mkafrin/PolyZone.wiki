@@ -1,4 +1,3 @@
-## Is PolyZone faster than a distance check?
 That is a very loaded question that can't be accurately answered. Instead, let me ask and answer some more specific questions that might clear things up. If you want the TLDR, read [this](#conclusiontldr), but the deep dive is useful IMO, so maybe think about reading it all.
 
 #### _Is a CircleZone running at the same tick (Wait(0) or w/e) faster than a naive distance check?_
