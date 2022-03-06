@@ -13,3 +13,4 @@ This wiki will go over the various features of PolyZone, how to use PolyZone in 
 * [Destroying a zone](https://github.com/mkafrin/PolyZone/wiki/Destroying-a-zone)
 * [Additional helpers](https://github.com/mkafrin/PolyZone/wiki/Additional-helpers)
 * [Using the creation script](https://github.com/mkafrin/PolyZone/wiki/Using-the-creation-script)
+* [Is PolyZone faster than a distance check?](https://github.com/mkafrin/PolyZone/wiki/Is-PolyZone-faster-than-a-distance-check%3F)
