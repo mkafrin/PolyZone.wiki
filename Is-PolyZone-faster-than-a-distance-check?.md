@@ -26,7 +26,7 @@ However, ComboZone also does a few more practical optimizations that few people 
 
 #### Conclusion/TLDR
 
-If you're using PolyZones, they are truly faster than just the naive implementation. If you have lots of zones and have them in a ComboZone, that is truly a lot faster than each of those zones being a plain distance check. If you are using BoxZones or CircleZones outside of a ComboZone, whether or not they're faster is entirely a practical question of how carefully you use distance checks, and these zones mostly exist for convivence and the ability to use them in ComboZones (where the real speedup is).
+If you're using PolyZones, they are truly faster than just the naive implementation. If you have lots of zones and have them in a ComboZone, that is truly a lot faster than each of those zones being a plain distance check. If you are using BoxZones or CircleZones outside of a ComboZone, whether or not they're faster is entirely a practical question of how carefully you use distance checks, and these zones mostly exist for convivence and the ability to use them in ComboZones (where the largest speedup is).
 
 A lot of the value in PolyZone is in its convivence, helper functions (like onPlayerInOut), debugging drawing, and more. _Performance is simply not the only concern._
 
