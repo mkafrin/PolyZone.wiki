@@ -20,7 +20,7 @@ It's important to note that while this partitioning optimization is real and use
 
 #### _What about ComboZones?_
 
-ComboZones are where the real performance power of this resource is found. It uses the same fundamental concept of spatial partitioning (grid) as PolyZones, but the benefits are more significant. Basically in a ComboZone, the map is split up into grid cells and the zones you put in the ComboZone are placed in all cells that the zone's bounding radius overlaps. Then, when the ComboZone checks what zones the point/player is inside, it only checks the zones the point/player is close to. In practical terms (because of defaults like number of cells, etc.) the most this can speed up a check is 1700 times (when zones are relatively evenly dispersed).
+ComboZones are where the real performance power of this resource is found. It uses the same fundamental concept of spatial partitioning (grid) as PolyZones, but the benefits are more significant. Basically in a ComboZone, the map is split up into grid cells and the zones you put in the ComboZone are placed in all cells that the zone's bounding radius overlaps. Then, when the ComboZone checks what zones the point is inside, it only checks the zones the point is close to. In practical terms (because of defaults like number of cells, etc.) the most this can speed up a check is 1700 times (when zones are relatively evenly dispersed).
 
 However, ComboZone also does a few more practical optimizations that few people do, like caching native calls (i.e. GetEntityCoords) and non-exhaustive checks by default (aka stop checking zones if you get a hit) that also give a nice boost in performance.
 
