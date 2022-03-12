@@ -6,7 +6,7 @@ No, it's slightly slower because of the overhead.
 
 #### _Is a CircleZone, using onPointInOut or onPlayerInOut, faster than a naive distance check?_
 
-Practically speaking yes, because it takes default actions (like running at a slower tick rate) that most people will not do. Basically, defaults are powerful.
+Practically speaking yes (in most cases), because it takes default actions (like running at a slower tick rate) that most people will not do. Basically, defaults are powerful.
 
 #### _What about BoxZones?_
 
