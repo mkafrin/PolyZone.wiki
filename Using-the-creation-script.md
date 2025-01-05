@@ -57,7 +57,7 @@ There are several ways to tweak the zone you are trying to create, depending on 
 
 ### Finish creating a zone
 
-Once you are done tweaking the zone, you can finalize the creation by using the `/pzfinish` command. This will send the finalized zone to the server where it will be serialized into code and put in the `polyzone_created_zones.txt` file, in the root of your server directory. Open the file up and at the bottom will be the code for your zone!
+Once you are done tweaking the zone, you can finalize the creation by using the `/pzfinish` command. This will send the finalized zone to the server where it will be serialized into code and put in the `polyzone_created_zones.txt` file, in the root of the PolyZone resource folder. Open the file up and at the bottom will be the code for your zone!
 
 ### Cancel creating a zone
 
